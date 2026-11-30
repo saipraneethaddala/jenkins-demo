@@ -1,0 +1,44 @@
+
+pipeline {
+    agent any
+
+    stages {
+
+        stage('Checkout') {
+            steps {
+                echo 'Source code is available'
+            }
+        }
+
+        stage('Build') {
+            steps {
+                echo 'Compiling C application'
+                sh 'gcc -Wall -Wextra hello.c -o hello'
+            }
+        }
+
+        stage('Run') {
+            steps {
+                echo 'Running C application'
+                sh './hello'
+            }
+        }
+
+        stage('Test') {
+            steps {
+                echo 'Validating application output'
+                sh './hello | grep -q "Hello from Jenkins CI/CD!"'
+            }
+        }
+    }
+
+    post {
+        success {
+            echo 'PIPELINE PASSED SUCCESSFULLY!'
+        }
+
+        failure {
+            echo 'PIPELINE FAILED!'
+        }
+    }
+}
